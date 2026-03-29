@@ -1,0 +1,134 @@
+---
+title: Authentication and Permissions
+description: Secure your Karfy account and manage access for teams with detailed guidance on authentication methods and permissions.
+---
+
+## Overview
+
+Karfy provides multiple authentication methods to secure your account and API access. You can set up password-based login with two-factor authentication (2FA), generate API keys for machine-to-machine communication, or use OAuth for third-party integrations. Role-based access controls (RBAC) let you manage permissions at the team level.
+
+<Callout kind="alert">
+  Always enable 2FA and rotate API keys regularly to protect your account from unauthorized access.
+</Callout>
+
+## Account Login and 2FA Setup
+
+Secure your Karfy account with these steps.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `https://app.karfy.com/signup` and provide your email and password.
+  </Step>
+  <Step title="Enable 2FA" icon="shield">
+    Go to Account Settings > Security. Scan the QR code with your authenticator app.
+  </Step>
+  <Step title="Verify Setup" icon="check-circle">
+    Log out and log back in using your 2FA code.
+  </Step>
+</Steps>
+
+## API Authentication Methods
+
+Choose between API keys for simple access or OAuth for delegated permissions.
+
+<Tabs>
+  <Tab title="API Key" icon="key">
+    Generate a key from your dashboard.
+
+    <ParamField path="api-key" param-type="string" required="true">
+      Your secret API key. Keep it private.
+    </ParamField>
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/projects', {
+        headers: {
+          'Authorization': `Bearer YOUR_API_KEY`,
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await response.json();
+      console.log(data);
+      ```
+
+      ```python
+      import requests
+
+      headers = {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+      }
+      response = requests.get('https://api.example.com/v1/projects', headers=headers)
+      print(response.json())
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="OAuth 2.0" icon="shield">
+    Use OAuth for apps needing user-specific access.
+
+    <ParamField query="client_id" param-type="string" required="true">
+      Your OAuth client ID from the developer console.
+    </ParamField>
+
+    <ParamField query="redirect_uri" param-type="string" required="true">
+      Callback URL registered in your app settings.
+    </ParamField>
+
+    Follow the standard OAuth flow:
+    1. Redirect to `https://auth.example.com/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=read write`
+    2. Exchange code for token at `/oauth/token`
+  </Tab>
+</Tabs>
+
+## Role-Based Access Controls
+
+Karfy uses RBAC to define permissions. Common roles include:
+
+| Role       | Permissions                  |
+|------------|------------------------------|
+| Admin     | Full access, user management |
+| Developer | Read/write projects, deploy  |
+| Viewer    | Read-only access             |
+
+Configure roles in Team Settings > Members.
+
+<Expandable title="Advanced RBAC Configuration" default-open="false">
+  Use the API to assign roles programmatically.
+
+  ```javascript
+  await fetch('https://api.example.com/v1/teams/TEAM_ID/members/USER_ID', {
+    method: 'PATCH',
+    headers: { 'Authorization': `Bearer YOUR_API_KEY` },
+    body: JSON.stringify({ role: 'developer' })
+  });
+  ```
+</Expandable>
+
+## Managing Team Permissions and Invitations
+
+Invite members and set granular permissions.
+
+<Steps>
+  <Step title="Invite Member" icon="user-plus">
+    In Team Settings, enter email and select role.
+  </Step>
+  <Step title="Customize Permissions" icon="settings">
+    Edit project-specific access under Permissions tab.
+  </Step>
+  <Step title="Revoke Access" icon="x-circle">
+    Remove members to instantly revoke permissions.
+  </Step>
+</Steps>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
+    Set up your first project after authentication.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Full endpoint documentation with examples.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Review audit logs in your dashboard for all authentication events.
+</Callout>

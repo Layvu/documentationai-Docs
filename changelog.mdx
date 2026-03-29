@@ -1,0 +1,168 @@
+---
+title: Changelog
+description: Stay informed about the latest releases, features, and improvements in Karfy with our version history.
+---
+
+## Recent Releases
+
+Karfy releases new versions regularly to bring you the latest AI-powered features, workflow enhancements, and performance improvements. Check this changelog to see what's new, including breaking changes and migration guidance.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or follow `@karfydev` on social platforms for instant release notifications.
+</Callout>
+
+## v1.2.0 - Enhanced AI Workflows
+
+<Update label="2024-11-01" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered code review suggestions directly in pull requests.
+- Introduced real-time collaboration for Codespaces-like environments.
+- New MCP Registry integration for external AI model tools.
+
+## Improvements
+
+- Optimized AI code generation latency by 40%.
+- Enhanced secret scanning with zero false positives.
+
+## Bug Fixes
+
+- Fixed intermittent failures in workflow automation triggers.
+- Resolved dashboard refresh issues on large repositories.
+
+</Update>
+
+## v1.1.0 - Security and Performance Boost
+
+<Update label="2024-10-15" description="v1.1.0" tags={["feature", "bugfix", "security"]}>
+
+## New Features
+
+- Launched Advanced Security suite with vulnerability auto-fixing.
+- Added GitHub Models integration for prompt management.
+
+## Improvements
+
+- Upgraded dashboard UI with dark mode support.
+- Better handling of large-scale monorepos.
+
+## Bug Fixes
+
+- Patched API rate limiting edge cases.
+- Fixed token refresh loops in authentication flows.
+
+## Deprecated
+
+- Legacy `workflow.v1` API endpoint. Migrate to `workflow.v2` using the guide below.
+
+<Expandable title="Migration Guide" default-open="true">
+
+Update your API calls:
+
+<CodeGroup tabs="JavaScript,Python">
+````javascript
+// Old v1
+const response = await fetch('https://api.example.com/workflow.v1/run', {
+  method: 'POST',
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+});
+
+// New v2
+const response = await fetch('https://api.example.com/workflow.v2/execute', {
+  method: 'POST',
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` },
+  body: JSON.stringify({ repo: 'your-repo', branch: 'main' })
+});
+````
+````python
+# Old v1
+import requests
+response = requests.post('https://api.example.com/workflow.v1/run', 
+                        headers={'Authorization': f'Bearer {YOUR_TOKEN}'})
+
+# New v2
+response = requests.post('https://api.example.com/workflow.v2/execute',
+                        headers={'Authorization': f'Bearer {YOUR_TOKEN}'},
+                        json={'repo': 'your-repo', 'branch': 'main'})
+````
+</CodeGroup>
+
+</Expandable>
+
+</Update>
+
+## v1.0.0 - Initial Release
+
+<Update label="2024-09-01" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core AI code creation with Copilot integration.
+- Full developer workflows including Actions and Issues tracking.
+- Secure Codespaces for instant dev environments.
+
+## Breaking Changes
+
+- Initial authentication now requires OAuth2 scopes: `repo:write`, `workflow:read`.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade Karfy seamlessly.
+
+<Steps>
+  <Step title="Backup Configuration" icon="database">
+
+  Export your current settings:
+
+````bash
+karfy config export > backup.json
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+  <Tabs>
+    <Tab title="npm" icon="package">
+````bash
+npm install -g @karfy/cli@latest
+````
+    </Tab>
+    <Tab title="Homebrew" icon="apple">
+````bash
+brew upgrade karfy-cli
+````
+    </Tab>
+  </Tabs>
+
+  </Step>
+  <Step title="Verify Installation" icon="check-circle">
+
+````bash
+karfy --version
+# Should show v1.2.0 or later
+````
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, run `karfy migrate` to handle any deprecated configurations automatically.
+</Callout>
+
+## Explore More
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with Karfy in under 5 minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Full API documentation and examples.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  This changelog covers the most recent updates. For the complete history, check our [GitHub releases](https://github.com/karfy/releases).
+</Callout>

@@ -1,0 +1,135 @@
+---
+title: Core Concepts
+description: Learn the foundational elements of Karfy's architecture to build a strong understanding of how the platform works.
+---
+
+## Overview
+
+Karfy provides a unified platform for building, collaborating, and innovating with AI-powered tools. You start by creating projects that house your repositories, enabling seamless workflows from code generation to deployment. Core concepts include projects, collaboration, AI integration, and security.
+
+These elements form the backbone of Karfy. Understand them to leverage the platform effectively.
+
+```mermaid
+graph TD
+    A[User] --> B[Project]
+    B --> C[Repository]
+    C --> D[AI Code Gen]
+    C --> E[Workflows]
+    D --> F[Models]
+    E --> G[Collaboration]
+    B --> H[Security]
+```
+
+## Projects and Repositories
+
+Projects act as containers for your repositories. Create a project to organize code, AI models, and workflows. Repositories within projects store your source code and assets.
+
+Use the API to manage them.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/projects', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+    body: JSON.stringify({ name: 'MyProject' })
+  });
+  ```
+  ```python
+  import requests
+  response = requests.post(
+    'https://api.example.com/v1/projects',
+    headers={'Authorization': 'Bearer YOUR_TOKEN'},
+    json={'name': 'MyProject'}
+  )
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Each project supports unlimited repositories. Link them to external Git providers for hybrid workflows.
+</Callout>
+
+## Collaboration and Workflow Basics
+
+Collaboration happens through shared projects and repositories. Assign roles, review changes, and automate workflows using triggers.
+
+Follow these steps to set up a basic workflow.
+
+<Steps>
+  <Step title="Create Workflow" icon="settings">
+    Navigate to your project settings and select `Workflows`.
+
+    ```bash
+    karfy workflow create --project myproject --trigger push
+    ```
+  </Step>
+  <Step title="Add Collaborators" icon="users">
+    Invite team members via email or link.
+
+    Use roles like `admin`, `editor`, or `viewer`.
+  </Step>
+  <Step title="Review Changes" icon="eye">
+    Enable code review in repository settings for pull requests.
+  </Step>
+</Steps>
+
+## AI Integration and Model Management
+
+Karfy integrates AI directly into your workflows. Use built-in models for code generation, or manage custom ones.
+
+<Tabs>
+  <Tab title="Code Generation" icon="zap">
+    Generate code snippets instantly.
+
+    <CodeGroup tabs="TypeScript,Python">
+      ```typescript
+      const karfy = new Karfy({ apiKey: 'YOUR_API_KEY' });
+      const code = await karfy.generate('Create a REST API endpoint');
+      ```
+      ```python
+      from karfy import Karfy
+      client = Karfy(api_key='YOUR_API_KEY')
+      code = client.generate('Create a REST API endpoint')
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Model Management" icon="cpu">
+    Upload and compare custom models.
+
+    List available models via API.
+
+    <ParamField path="projectId" param-type="string" required="true">
+      Your project identifier.
+    </ParamField>
+
+    <ParamField query="modelType" param-type="string" required="false">
+      Filter by type like `codegen` or `analysis`.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Security and Compliance Fundamentals
+
+Security is built-in. Enable Advanced Security to scan for vulnerabilities and protect secrets.
+
+<Expandable title="Advanced Security Features" default-open="true">
+  Karfy scans repositories automatically.
+
+  | Feature | Description |
+  |---------|-------------|
+  | Secret Scanning | Detects exposed keys |
+  | Vulnerability Alerts | Real-time notifications |
+  | Compliance Reports | Export for audits |
+</Expandable>
+
+<Callout kind="tip">
+  Always use `{YOUR_API_KEY}` securely. Rotate tokens regularly via dashboard.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Run your first project.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Deep dive into endpoints.
+  </Card>
+</Columns>

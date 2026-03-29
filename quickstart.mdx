@@ -1,0 +1,152 @@
+---
+title: Quickstart Guide
+description: Get up and running with Karfy by creating your first project and exploring core functionalities in under 5 minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+- A modern web browser (Chrome, Firefox, or Safari)
+- An active email address for verification
+- Optional: A GitHub account for repository integration
+
+<Callout kind="info">
+
+Karfy is a web-based platform—no local installation required. All you need is internet access.
+
+</Callout>
+
+## Sign Up and Verify Your Account
+
+Get started by creating your Karfy account.
+
+<Steps>
+  <Step title="Visit Karfy" icon="globe">
+    Navigate to [https://app.karfy.com/signup](https://app.karfy.com/signup).
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Enter your email, create a password, and submit the form.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email from Karfy and click the link.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Verification typically arrives within 1 minute. Check your spam folder if needed.
+
+</Callout>
+
+## Create Your First Project
+
+Once verified, set up a new project.
+
+<Steps>
+  <Step title="Access Dashboard" icon="dashboard">
+    Log in at [https://dashboard.karfy.com](https://dashboard.karfy.com).
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click **New Project** and select **AI Code Creation** template.
+  </Step>
+  <Step title="Configure" icon="settings">
+    Name your project `my-first-karfy-app`, add a description, and save.
+  </Step>
+</Steps>
+
+Your project dashboard now shows core sections: Code Editor, AI Assistant, and Deployments.
+
+## Navigate the Dashboard
+
+The Karfy dashboard provides intuitive navigation.
+
+<Tabs>
+  <Tab title="Code Editor" icon="code">
+    Edit files directly with real-time previews.
+    
+    ```javascript
+    // Example: app.js
+    console.log("Hello, Karfy!");
+    ```
+  </Tab>
+  <Tab title="AI Assistant" icon="sparkles">
+    Use AI for code generation and debugging.
+  </Tab>
+  <Tab title="Deployments" icon="rocket">
+    Monitor builds and deployments.
+  </Tab>
+</Tabs>
+
+## Perform Your First AI-Assisted Task
+
+Generate code with Karfy's AI Copilot.
+
+<Steps>
+  <Step title="Open AI Chat" icon="bot">
+    In your project, click the AI Assistant panel.
+  </Step>
+  <Step title="Prompt AI" icon="message-circle">
+    Type: "Create a React component for a todo list."
+  </Step>
+  <Step title="Review & Apply" icon="check-circle">
+    Preview the generated code, then click **Insert**.
+  </Step>
+</Steps>
+
+Here's a sample API call if using the SDK:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  import { Karfy } from '@karfy/sdk';
+
+  const karfy = new Karfy({ apiKey: 'YOUR_API_KEY' });
+  const code = await karfy.ai.generate({
+    prompt: 'Create a REST API endpoint for users',
+    language: 'nodejs'
+  });
+  console.log(code);
+  ```
+  ```python
+  from karfy import Karfy
+
+  karfy = Karfy(api_key='YOUR_API_KEY')
+  code = karfy.ai.generate(
+      prompt='Create a REST API endpoint for users',
+      language='python'
+  )
+  print(code)
+  ```
+</CodeGroup>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`
+</ParamField>
+
+<ParamField query="prompt" param-type="string" required="true">
+  Your AI code generation request.
+</ParamField>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Explore AI Features" icon="sparkles" href="/authentication">
+    Dive into advanced AI code creation and Copilot workflows.
+  </Card>
+  <Card title="Integrate GitHub" icon="github" href="/introduction">
+    Connect repositories for seamless collaboration.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Tips" default-open="false">
+
+- **Dashboard not loading?** Clear browser cache and refresh.
+- **AI responses slow?** Check your internet connection or upgrade plan.
+
+</Expandable>
+
+<Callout kind="success">
+
+Congratulations! You've completed the Karfy quickstart. Build, collaborate, and innovate faster.
+
+</Callout>
